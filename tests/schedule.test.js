@@ -1,6 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { filterSchedule, categoryLabel, schedules } from '../src/schedule.js';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const context = { window: {} };
+vm.runInNewContext(fs.readFileSync(new URL('../data/schedule.js', import.meta.url), 'utf8'), context);
+const { filterSchedule, categoryLabel, schedules } = context.window.USPEH_SCHEDULE;
 const fixtures = [{ id: 'a', category: 'amateur' }, { id: 'p', category: 'professional' }, { id: 'pending', category: null }];
 test('фильтры показывают только выбранную категорию', () => {
   assert.deepEqual(filterSchedule(fixtures, 'amateur').map(x => x.id), ['a']);

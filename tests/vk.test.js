@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createVkFeed, normalizeVkPosts } from '../server/vk.js';
+import { createVkFeed, normalizeVkPosts } from '../integrations/vk.js';
 
 const post = { id: 42, owner_id: -123, date: 1700000000, text: 'Итоги турнира', attachments: [{ type: 'photo', photo: { sizes: [{ width: 100, height: 100, url: 'small' }, { width: 800, height: 600, url: 'large' }] } }] };
 test('нормализует реальные данные записи и фотографию', () => {

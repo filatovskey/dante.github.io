@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateApplication, applicationText } from '../server/validation.js';
+import { validateApplication, applicationText } from '../integrations/validation.js';
 const valid = { name: 'Анна', age: '8', phone: '+7 (918) 984-35-72', consent: true };
 test('принимает корректную заявку', () => assert.deepEqual(validateApplication(valid).errors, {}));
 test('проверяет обязательные поля', () => assert.deepEqual(Object.keys(validateApplication({}).errors), ['name', 'age', 'phone', 'consent']));
