@@ -1,0 +1,126 @@
+/* Shared neutral surfaces tie the existing sections together in both themes. */
+:root{--page:#f8f8f4;--soft:#eeeee8;--ink:#252723;--secondary:#697062;--accent:#dc3d32;--motion-fast:180ms;--motion-enter:550ms}
+[data-theme="dark"]{--page:#101110;--soft:#191b18;--ink:#edeee8;--secondary:#b3b9aa}
+.groups-section,.karate-section,.schedule-section{background:var(--soft)}
+[data-theme="dark"] .groups-section,[data-theme="dark"] .karate-section,[data-theme="dark"] .schedule-section{background:var(--soft)}
+/* White linework is never recoloured: screen removes black in the source GIF.
+   Both themes use a charcoal hero; the final fade joins its surrounding page. */
+.hero.container{width:100%;max-width:none;background:linear-gradient(to bottom,#191b19 0%,#191b19 calc(100% - 75px),var(--page) 100%);color:#f4f4ed;min-height:770px;padding:85px 24px 125px}
+.hero-content{max-width:1000px}
+.hero-visual{z-index:0;bottom:75px;height:auto;isolation:auto;mix-blend-mode:screen}
+.hero-visual>.sisyphus-scene{isolation:auto;background:transparent;overflow:hidden}
+.sisyphus-gif,[data-theme="dark"] .sisyphus-gif{filter:none;mix-blend-mode:screen;opacity:.42;width:min(85%,820px);max-height:90%;top:48%;height:auto;object-fit:contain}
+.hero-description,[data-theme="dark"] .hero-description{color:#d0d4c8}
+.hero h1,.hero-description,[data-theme="dark"] .hero-content h1,[data-theme="dark"] .hero-description{text-shadow:0 2px 22px #191b19b0}
+.hero-details-rule{border-color:#777d6c}.hero-about{color:#edeee7}.hero .eyebrow{color:#d9dfcf}
+.hero .red:hover{box-shadow:0 7px 24px #0003}
+.hero-details{color:#d0d5c8}.hero-details b{color:#fff}
+.hero h1>span:not(.heading-period){color:#f56b5e}
+.hero-motion-toggle{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);pointer-events:auto;z-index:3;border:1px solid #ffffff35;border-radius:20px;padding:10px 16px;min-height:40px;background:#191b19;color:#d2d8c9;display:flex;align-items:center;gap:15px;white-space:nowrap;font-size:9px;mix-blend-mode:normal}
+.hero-motion-toggle:hover{border-color:#f56b5e;color:#fff}
+.schedule-section{border-top:0}
+.schedule-section h2{font-size:clamp(37px,5.2vw,72px);line-height:1.15}
+.schedule-filters{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:5px;padding:5px;border:1px solid var(--line);border-radius:28px;background:var(--page)}
+.schedule-filters button{border:0;border-radius:22px;background:transparent;color:var(--ink);font-size:11px;line-height:1.5;min-height:39px;padding:10px 20px;transition:background var(--motion-fast),color var(--motion-fast)}
+.schedule-filters button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.schedule-filters button:hover:not([aria-pressed="true"]){background:#8888881c}
+.schedule-results-note{font-size:10px;line-height:1.7;color:var(--secondary);margin:19px 0 0}
+.schedule-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;text-align:left;margin:30px 0}
+.schedule-card,[data-theme="dark"] .schedule-card{background:#fafaf6;color:#252723;border:1px solid #daddd2;border-radius:16px;overflow:hidden;box-shadow:0 9px 20px #181b1508;min-width:0}
+.schedule-card header,[data-theme="dark"] .schedule-card header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-height:115px;padding:24px 22px;background:#2b3028;color:#fff;border-top:3px solid var(--accent)}
+.schedule-card h3{font-size:26px;max-width:150px;overflow-wrap:anywhere}
+.schedule-card header p{color:#d0d5c8;margin-top:9px;font-size:10px}
+.schedule-badge{max-width:111px;flex-shrink:0;align-self:flex-start;border:1px solid #ffffff3c;border-radius:15px;padding:6px 8px;font-size:7px;font-weight:600;line-height:1.5;text-align:center;color:#f0f3e9}
+.schedule-times{padding:8px 22px}
+.schedule-times>div{padding:22px 0;min-height:76px;border-color:#d1d6c7;display:flex;flex-wrap:nowrap;text-align:left;gap:13px}
+.schedule-times span,[data-theme="dark"] .schedule-times span{color:#69725d;font-size:11px}
+.schedule-times strong{font-size:23px;color:#262d20;font-weight:500;line-height:1.25}
+.schedule-pending strong{color:#939d85;font-size:27px;letter-spacing:2px}
+.schedule-card>a{margin:6px 22px 21px;border-color:#daddd2;font-size:10px;color:#424d37}
+.schedule-card>a:hover{color:var(--accent)}
+.schedule-empty{margin:30px 0;padding:35px;border:1px dashed var(--line);border-radius:16px;display:flex;align-items:center;justify-content:center;gap:25px;color:var(--secondary);min-height:230px}
+.schedule-empty>span{font-size:34px;color:var(--accent)}
+.schedule-empty p{font-size:13px;line-height:1.9;text-align:left}
+.schedule-empty button{border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);padding:9px 0;font-size:11px}
+/* Warrior values: an editorial spread, not a timeline or a training syllabus. */
+.warrior-section{background:var(--page);overflow:hidden}
+.warrior-heading h2{font-size:clamp(35px,4.8vw,66px);line-height:1.14}
+.warrior-caption{text-align:center;font-size:10px;color:var(--secondary);line-height:1.9;max-width:540px;margin:-15px auto 35px}
+.warrior-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.warrior-card{border-radius:3px;min-width:0;overflow:hidden}
+.warrior-card-inner{height:100%;padding:35px;position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:20px;border:1px solid #ffffff12;transition:transform .3s ease,box-shadow .3s ease}
+.warrior-dark{background:#252923;color:#f1f3eb}
+.warrior-light{background:#eeeee7;color:#2a2e25}
+.warrior-top{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.warrior-number{font-family:'Oswald',Arial,sans-serif;font-size:72px;line-height:1;letter-spacing:-3px;font-weight:500;color:#6b7460}
+.warrior-light .warrior-number{color:#c6ccbc}
+.warrior-symbol{font-family:serif;font-size:32px;line-height:1;border:1px solid #9ca78b55;padding:9px;color:#b8c3a7;transform:rotate(-4deg)}
+.warrior-light .warrior-symbol{color:#7d886f;border-color:#9ca78b55}
+.warrior-kicker{font-size:9px!important;text-transform:uppercase;letter-spacing:1.4px;color:#ed7869!important;margin:0 0 13px!important;line-height:1.6}
+.warrior-copy h3{font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:clamp(29px,3.2vw,44px);letter-spacing:-.5px;line-height:1.15;overflow-wrap:anywhere}
+.warrior-copy>p{font-size:13px;line-height:1.85;color:#c4cdb8;max-width:440px;margin:19px 0}
+.warrior-light .warrior-copy>p{color:#657057}
+.warrior-reflection{border-top:1px solid #9ca78b44;margin-top:26px}
+.warrior-reflection summary{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:10px;line-height:1.6;padding:15px 0;cursor:pointer;list-style:none}
+.warrior-reflection summary::-webkit-details-marker{display:none}
+.warrior-reflection summary>span{font-size:19px;font-weight:400;transition:transform var(--motion-fast)}
+.warrior-reflection[open] summary>span{transform:rotate(45deg)}
+.warrior-reflection>p{font-size:12px;line-height:1.85;color:#bbc6ae;max-width:440px;margin:0 0 18px}
+.warrior-light .warrior-reflection>p{color:#657057}
+.warrior-photo{margin:0;min-width:0}
+.warrior-photo .photo{height:200px;min-height:0;background:#32392b}
+.warrior-light .warrior-photo .photo{background:#dce1d2;color:#68775b}
+.warrior-light .photo-label{color:#61734f}
+.warrior-light .photo-design{opacity:.6}
+.warrior-photo .photo-label{font-size:11px}
+.warrior-photo .photo-label small{font-size:6px}
+.warrior-photo figcaption{font-size:7px;letter-spacing:1.5px;color:#9daa8d;margin-top:12px;text-align:right}
+.warrior-light .warrior-photo figcaption{color:#7a896b}
+.warrior-discipline,.warrior-spirit{grid-column:span 2}
+.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner{grid-template-columns:1.15fr 1fr;grid-template-rows:auto 1fr;column-gap:55px;padding:43px}
+.warrior-discipline .warrior-top,.warrior-spirit .warrior-top{grid-column:1}
+.warrior-discipline .warrior-photo,.warrior-spirit .warrior-photo{grid-column:2;grid-row:1/3;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.warrior-discipline .warrior-photo .photo,.warrior-spirit .warrior-photo .photo{height:100%;min-height:290px}
+.warrior-control{grid-column:span 2;background:#e9ebe1}
+.warrior-control .warrior-card-inner{grid-template-columns:100px 1.2fr 1fr;align-items:center;gap:30px}
+.warrior-control .warrior-top{flex-direction:column;align-self:stretch;justify-content:space-between}
+.warrior-control .warrior-photo .photo{height:270px}
+.warrior-spirit{background:#292d26;border-left:3px solid var(--accent)}
+/* Single motion vocabulary: short transforms and opacity, no scroll-jacking. */
+.button,.theme-toggle,.header-cta svg,.text-link svg,.gallery-item .photo img,.coach .photo img,.vk-image img{transition:transform var(--motion-fast) ease,background var(--motion-fast) ease,color var(--motion-fast) ease,opacity var(--motion-fast) ease}
+.button:hover{transform:translateY(-2px)}
+.text-link:hover svg,.header-cta:hover svg{transform:translate(2px,-2px)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .warrior-card:hover .warrior-card-inner{transform:translateY(-3px)}
+  .gallery-item button:not(:disabled):hover img,.coach:hover .photo img,.vk-card:hover .vk-image img{transform:scale(1.025)}
+  .schedule-card:hover{box-shadow:0 12px 25px #181b1512}
+}
+@media(min-width:1250px){.schedule-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){
+  .warrior-card-inner{padding:26px;gap:16px}.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner{padding:30px;column-gap:30px}
+  .warrior-control .warrior-card-inner{grid-template-columns:80px 1fr}.warrior-control .warrior-photo{grid-column:1/3}
+  .schedule-card header{padding:20px 17px;gap:10px}.schedule-badge{max-width:90px;font-size:6px}.schedule-card h3{font-size:24px}
+}
+@media(max-width:650px){
+  .hero.container{min-height:720px;padding:65px 20px 110px}
+  .sisyphus-gif,[data-theme="dark"] .sisyphus-gif{width:115%;max-width:none;max-height:75%;top:47%;opacity:.32}
+  .schedule-section h2{font-size:clamp(33px,8vw,47px)}
+  .schedule-filters{border-radius:18px;gap:4px;padding:5px;display:flex}
+  .schedule-filters button{font-size:10px;min-height:44px;padding:10px 13px;flex:1;white-space:normal}
+  .schedule-filters button:last-child{flex-basis:100%}
+  .schedule-grid{grid-template-columns:1fr;gap:18px}.schedule-card header{padding:23px}.schedule-card h3{font-size:28px;max-width:180px}
+  .schedule-badge{max-width:115px;font-size:7px}.schedule-results-note{font-size:10px}
+  .schedule-empty{flex-wrap:wrap;gap:10px 20px;padding:28px 22px;min-height:230px}.schedule-empty p{font-size:12px}.schedule-empty button{flex-basis:100%}
+  .warrior-grid{grid-template-columns:1fr;gap:18px}.warrior-discipline,.warrior-spirit,.warrior-control{grid-column:auto}
+  .warrior-caption{font-size:10px;margin:0 auto 27px}
+  .warrior-card-inner,.warrior-discipline .warrior-card-inner,.warrior-spirit .warrior-card-inner,.warrior-control .warrior-card-inner{padding:27px;display:flex;flex-direction:column;align-items:stretch;gap:24px}
+  .warrior-control .warrior-top{flex-direction:row}
+  .warrior-number{font-size:62px}.warrior-copy h3{font-size:34px}.warrior-kicker{font-size:8px!important}
+  .warrior-copy>p{font-size:12px}.warrior-discipline .warrior-photo .photo,.warrior-spirit .warrior-photo .photo,.warrior-control .warrior-photo .photo,.warrior-photo .photo{min-height:0;height:210px}
+  .warrior-reflection summary{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+  .button:hover,.warrior-card:hover .warrior-card-inner{transform:none}
+}

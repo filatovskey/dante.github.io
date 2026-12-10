@@ -1,0 +1,30 @@
+/* One uninterrupted row at every breakpoint. Native scrolling is the default;
+   pinning is a progressive enhancement on roomy desktop viewports only. */
+.warrior-section{overflow:visible}
+.warrior-stage{position:relative;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#dc3d32 #8882;overscroll-behavior-x:contain;padding-bottom:14px;max-width:100%;isolation:isolate}
+.warrior-stage:focus-visible{outline:2px solid var(--red);outline-offset:5px}
+.warrior-stage.is-pinned{overflow:hidden;scroll-snap-type:none;padding-bottom:0}
+.warrior-stage .warrior-grid{display:flex;flex-flow:row nowrap;gap:18px;width:max-content;align-items:stretch}
+.warrior-stage .warrior-card{flex:0 0 clamp(310px,29vw,380px);width:clamp(310px,29vw,380px);grid-column:auto;scroll-snap-align:start;height:460px;min-height:0}
+.warrior-stage .warrior-card-inner{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:22px;height:100%;overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin}
+.warrior-stage .warrior-top{display:flex;flex-direction:row;align-items:center;justify-content:space-between;align-self:stretch}
+.warrior-stage .warrior-number{font-size:48px}
+.warrior-stage .warrior-copy{flex:1}
+.warrior-stage .warrior-copy h3{font-size:clamp(26px,2.2vw,31px)}
+.warrior-stage .warrior-copy>p{font-size:12px;margin:14px 0;line-height:1.75}
+.warrior-stage .warrior-kicker{font-size:8px!important;margin-bottom:10px!important}
+.warrior-stage .warrior-reflection{margin-top:16px}
+.warrior-stage .warrior-photo{display:block;flex-shrink:0;align-self:stretch;grid-column:auto;grid-row:auto}
+.warrior-stage .warrior-photo .photo{height:100px;min-height:0}
+.warrior-stage .warrior-photo figcaption{margin-top:9px}
+@media(max-width:1023px),(max-height:599px){
+  .warrior-stage .warrior-card{width:clamp(290px,62vw,360px);flex-basis:clamp(290px,62vw,360px);height:460px;min-height:0}
+}
+@media(max-width:650px){
+  .warrior-stage .warrior-grid{gap:14px}
+  .warrior-stage .warrior-card{width:calc(100vw - 72px);flex-basis:calc(100vw - 72px);height:460px}
+  .warrior-stage .warrior-card-inner{padding:20px;gap:12px}
+  .warrior-stage .warrior-number{font-size:46px}
+  .warrior-stage .warrior-copy h3{font-size:29px;overflow-wrap:anywhere}
+  .warrior-stage .warrior-photo .photo{height:95px}
+}
